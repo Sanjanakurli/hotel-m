@@ -17,6 +17,7 @@
 | 5 | Initialized `frontend/` — Next.js with plain CSS | ✅ | 2026-03-23 |
 | 6 | Created skill files for each section | ✅ | 2026-03-23 |
 | 7 | Tested Neon API connection — key valid, user verified | ✅ | 2026-03-23 |
+| 8 | Created GitHub repository "hotel-m" and pushed initial code | ✅ | 2026-03-23 |
 
 ---
 
