@@ -72,6 +72,21 @@ CREATE TABLE IF NOT EXISTS staff (
 );
 
 -- ============================================
+-- USERS
+-- ============================================
+CREATE TABLE IF NOT EXISTS users (
+    id              SERIAL PRIMARY KEY,
+    email           VARCHAR(255) UNIQUE NOT NULL,
+    password_hash   VARCHAR(255) NOT NULL,
+    role            VARCHAR(50) DEFAULT 'guest', -- guest, staff, admin
+    guest_id        INT REFERENCES guests(id),   -- Optional link to guest profile
+    staff_id        INT REFERENCES staff(id),    -- Optional link to staff profile
+    is_active       BOOLEAN DEFAULT TRUE,
+    created_at      TIMESTAMP DEFAULT NOW(),
+    updated_at      TIMESTAMP DEFAULT NOW()
+);
+
+-- ============================================
 -- INDEXES
 -- ============================================
 CREATE INDEX idx_bookings_guest ON bookings(guest_id);
